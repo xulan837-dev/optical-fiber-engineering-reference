@@ -49,3 +49,26 @@ A practical, open-source engineering cheat sheet of pure-geometry optical, infra
 ## License
 
 MIT License — engineering reference maintained by [TUOLAN TRADE](https://tuolango.com/).
+
+---
+
+## Runnable Python Reference (`optical_formulas.py`)
+
+This repository now includes a zero-dependency Python 3.8+ script (`optical_formulas.py`) implementing the core paraxial thermal FOV/IFOV, Roark optical window stress, ISO 10110-12 even-asphere sag, ISO 10110 flatness conversion, thick-lens EFL/BFL, Gaussian laser spot, and fiber-optic link budget formulas:
+
+```bash
+# Run all 7 analytical self-tests
+python optical_formulas.py --self-test
+
+# Print sample calculations as JSON
+python optical_formulas.py --demo
+```
+
+## Additional Technical Engineering Guides & Articles
+
+- [CNC-Polished Aspheric Lenses vs. PGM & SPDT (Catalog & Engineering Spec)](https://tuolango.com/optical-lenses/aspherical-lenses/)
+- [Custom Optical Window & Lens 7 Engineering Cost Factors](https://tuolango.com/custom-optical-window-lens-cost-factors-pricing-rfq-guide/)
+- [Custom Optical Objective Lens Assemblies: OEM 3D STEP & Zemax NDA Checklist](https://tuolango.com/custom-optical-objective-lens-assembly-oem-design-rfq-guide/)
+- [UAV Gimbal Thermal Imaging Optics Solution Overview](https://tuolango.com/solutions/uav-gimbal-thermal-imaging-optics/)
+- [DEV Community: CNC-Polished Aspheric Lenses vs. PGM & SPDT Engineering Guide](https://dev.to/xulan837dev/cnc-polished-aspheric-lenses-vs-pgm-spdt-optical-tolerance-cost-engineering-guide-7-free-29l5)
+- [DEV Community: LWIR & MWIR Thermal Lens Integration & Python FOV/IFOV Math](https://dev.to/xulan837dev/lwir-mwir-thermal-imaging-lens-integration-python-fovifov-math-ip67-sealing-zemax-nda-2c6)
