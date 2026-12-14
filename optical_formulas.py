@@ -207,6 +207,58 @@ def fiber_link_loss_budget(
     }
 
 
+def laser_fluence_lidt(
+    beam_diameter_mm: float,
+    pulse_energy_mj: float = 0.0,
+    pulse_duration_ns: float = 10.0,
+    rep_rate_hz: float = 20.0,
+    cw_power_w: float = 0.0,
+    ref_lidt: float = 10.0,
+    ref_pulse_ns: float = 10.0,
+) -> Dict[str, float]:
+    """Calculate pulsed Gaussian peak fluence (2E/A), peak power density (GW/cm2),
+    ISO 21254 nanosecond tau^0.5 LIDT scaling, or CW linear power density (P/d in kW/cm).
+
+    Web calculator: https://tuolango.com/laser-fluence-lidt-scaling-calculator/
+    """
+    if beam_diameter_mm <= 0 or ref_lidt <= 0:
+        raise ValueError("Beam diameter and reference LIDT must be > 0.")
+
+    d_cm = beam_diameter_mm / 10.0
+    area_cm2 = math.pi * (d_cm / 2.0) ** 2
+
+    if cw_power_w > 0:
+        p_kw = cw_power_w / 1000.0
+        avg_irrad = p_kw / area_cm2
+        peak_irrad = 2.0 * avg_irrad
+        linear_kw_cm = p_kw / d_cm
+        return {
+            "beam_area_cm2": round(area_cm2, 4),
+            "cw_linear_density_kw_cm": round(linear_kw_cm, 3),
+            "cw_avg_irradiance_kw_cm2": round(avg_irrad, 3),
+            "cw_peak_irradiance_kw_cm2": round(peak_irrad, 3),
+            "safety_margin": round(ref_lidt / linear_kw_cm, 2),
+        }
+
+    if pulse_energy_mj <= 0 or pulse_duration_ns <= 0 or ref_pulse_ns <= 0:
+        raise ValueError("Pulsed energy and pulse durations must be > 0.")
+
+    e_j = pulse_energy_mj / 1000.0
+    f_avg = e_j / area_cm2
+    f_peak = 2.0 * f_avg
+    i_peak_gw = (f_peak / (pulse_duration_ns * 1e-9)) / 1e9
+    scaled_lidt = ref_lidt * math.sqrt(pulse_duration_ns / ref_pulse_ns)
+    return {
+        "beam_area_cm2": round(area_cm2, 4),
+        "avg_fluence_j_cm2": round(f_avg, 4),
+        "peak_fluence_j_cm2": round(f_peak, 4),
+        "peak_power_density_gw_cm2": round(i_peak_gw, 4),
+        "avg_power_w": round(e_j * rep_rate_hz, 3),
+        "scaled_lidt_j_cm2": round(scaled_lidt, 3),
+        "safety_margin": round(scaled_lidt / f_peak, 2),
+    }
+
+
 def run_self_tests() -> None:
     """Verify all equations against known analytical values."""
     fov = thermal_lens_fov(1280, 1024, 12.0, 25.0)
@@ -235,6 +287,11 @@ def run_self_tests() -> None:
     assert abs(link["passive_total_db"] - 4.9) < 1e-6
     assert abs(link["design_budget_with_margin_db"] - 7.9) < 1e-6
 
+    lidt_p = laser_fluence_lidt(5.0, pulse_energy_mj=50.0, pulse_duration_ns=10.0, rep_rate_hz=20.0, ref_lidt=10.0, ref_pulse_ns=10.0)
+    assert abs(lidt_p["peak_fluence_j_cm2"] - 0.5093) < 0.001, lidt_p
+    lidt_c = laser_fluence_lidt(5.0, cw_power_w=500.0, ref_lidt=5.0)
+    assert abs(lidt_c["cw_linear_density_kw_cm"] - 1.0) < 1e-6, lidt_c
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(
@@ -246,7 +303,7 @@ def main() -> None:
 
     if args.self_test:
         run_self_tests()
-        print("ALL 7 ANALYTICAL SELF-TESTS PASSED")
+        print("ALL 8 ANALYTICAL SELF-TESTS PASSED")
         return
 
     sample = {
