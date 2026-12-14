@@ -72,3 +72,9 @@ python optical_formulas.py --demo
 - [UAV Gimbal Thermal Imaging Optics Solution Overview](https://tuolango.com/solutions/uav-gimbal-thermal-imaging-optics/)
 - [DEV Community: CNC-Polished Aspheric Lenses vs. PGM & SPDT Engineering Guide](https://dev.to/xulan837dev/cnc-polished-aspheric-lenses-vs-pgm-spdt-optical-tolerance-cost-engineering-guide-7-free-29l5)
 - [DEV Community: LWIR & MWIR Thermal Lens Integration & Python FOV/IFOV Math](https://dev.to/xulan837dev/lwir-mwir-thermal-imaging-lens-integration-python-fovifov-math-ip67-sealing-zemax-nda-2c6)
+### December 2026 Updates (v1.1)
+
+- Added `laser_fluence_lidt()` to `optical_formulas.py` (8/8 analytical self-tests passing): pulsed TEM00 peak fluence (`2E/A`), peak power density (`GW/cm²`), ISO 21254 nanosecond `τ^0.5` scaling, and CW linear power density (`P/d`).
+- [Tool #8: Laser Fluence & ISO 21254 LIDT Scaling Calculator](https://tuolango.com/laser-fluence-lidt-scaling-calculator/)
+- [Expanded 76-Model MWIR & LWIR Infrared Lens Catalog (with 2D Outline Drawings)](https://tuolango.com/optical-lenses/infrared-lenses/) — including the motorized [25/125 mm Dual-FOV LWIR Lens (KI602521)](https://tuolango.com/optical-lenses/infrared-lenses/25-125-mm-dual-fov-lwir-lens-ki602521/)
+- [DEV Community: Laser Fluence, Peak Power Density & ISO 21254 LIDT Scaling in Python](https://dev.to/xulan837dev/laser-fluence-peak-power-density-iso-21254-lidt-scaling-in-python-free-web-calculator-3ib1)
